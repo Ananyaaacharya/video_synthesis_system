@@ -1,0 +1,177 @@
+{
+  "video_reference": {
+    "title": "How Web Sockets Work | Deep Dive",
+    "url": "https://www.youtube.com/watch?v=G0_e02DdH7I",
+    "analyzed_date": "2026-01-04"
+  },
+  "visualization_style": {
+    "primary_style": "2D Explainer",
+    "secondary_styles": [
+      "Line-based diagrams",
+      "Flowchart animations",
+      "Kinetic typography",
+      "Infographic motion graphics"
+    ],
+    "description": "2D explainer with clean diagrams, dark backgrounds, and bright highlight colors using line-based flow diagrams, protocol frames, and labeled boxes that animate in sync with narration at medium pace."
+  },
+  "color_palette": {
+    "background": {
+      "primary": "#121420",
+      "secondary": "#181a20",
+      "description": "Dark navy/charcoal background giving modern dark-theme look"
+    },
+    "primary_colors": {
+      "blue": "#1e90ff",
+      "cyan": "#00bcd4",
+      "green": "#4caf50",
+      "description": "Bright tones for key boxes and protocol diagrams, green for success/connection"
+    },
+    "accent_colors": {
+      "yellow": "#ffd700",
+      "orange": "#ff9800",
+      "description": "For highlighting important terms like status codes, header names, frame flags"
+    },
+    "text_colors": {
+      "primary": "#ffffff",
+      "highlighted": "#ffd700",
+      "description": "White text for readability, yellow/blue highlights for key terms"
+    }
+  },
+  "typography": {
+    "font_family": "sans-serif",
+    "font_style": "modern",
+    "font_feel": "technical/educational",
+    "sizes": {
+      "headings": {
+        "size": "large",
+        "weight": "bold",
+        "description": "Section titles like 'WebSocket Handshake', 'Frames in WebSocket'"
+      },
+      "body_text": {
+        "size": "medium",
+        "description": "Explanatory text and bullet points near diagrams"
+      },
+      "labels": {
+        "size": "small",
+        "description": "Labels on boxes, arrows, frame segments (FIN, Opcode, Mask, etc.)"
+      }
+    },
+    "text_animation": {
+      "method": "fade_and_slide",
+      "description": "Text fades or slides in when new concept starts, key labels appear step-by-step with narrator"
+    }
+  },
+  "animation_characteristics": {
+    "primary_animation_type": "smooth_diagram_drawing",
+    "animation_methods": [
+      "fade_in",
+      "slide_in",
+      "draw_on",
+      "progressive_reveal"
+    ],
+    "transition_speed": "medium",
+    "transition_speed_description": "Visuals stay visible long enough to understand, new elements appear regularly matching narration",
+    "element_entry": {
+      "titles": "fade_or_slide_in",
+      "boxes": "fade_or_slide_in",
+      "lines": "draw_on_effect",
+      "arrows": "slide_from_source_to_destination"
+    },
+    "element_exit": {
+      "method": "fade_out_or_clean_cut",
+      "description": "Elements fade out or replaced by next diagram, sometimes base stays while only highlights change"
+    }
+  },
+  "diagram_types": {
+    "network_diagrams": {
+      "enabled": true,
+      "description": "Client ↔ server diagrams showing HTTP to WebSocket upgrade"
+    },
+    "process_flows": {
+      "enabled": true,
+      "description": "Step-by-step handshake: open → send headers → validate → return 101 → upgrade"
+    },
+    "system_architecture": {
+      "enabled": true,
+      "description": "Client, server, protocol layers (HTTP vs WebSocket over TCP)"
+    },
+    "data_flow_diagrams": {
+      "enabled": true,
+      "description": "WebSocket frame structure (FIN, RSV, opcode, mask, length, masking key, payload)"
+    },
+    "client_server_interactions": {
+      "enabled": true,
+      "description": "Message exchange before/after upgrade (HTTP vs WebSocket persistent)"
+    }
+  },
+  "visual_elements": {
+    "icons": {
+      "client": "abstract_box_labeled_client",
+      "server": "abstract_box_labeled_server",
+      "data_message": "text_in_box_with_arrows",
+      "connection_upgrade": "arrow_with_label_101"
+    },
+    "shapes": {
+      "boxes": "rectangles_for_components",
+      "arrows": "directional_for_flow",
+      "lines": "connections_between_components"
+    }
+  },
+  "recurring_patterns": [
+    {
+      "pattern": "concept_introduction",
+      "description": "Every new major concept starts with clear title/heading on screen"
+    },
+    {
+      "pattern": "client_server_layout",
+      "description": "Left-right layouts with arrows showing bidirectional data flow"
+    },
+    {
+      "pattern": "term_highlighting",
+      "description": "Important technical terms highlighted with color or bold when introduced"
+    },
+    {
+      "pattern": "incremental_building",
+      "description": "Complex diagrams built step-by-step: base layout → labels → highlights with explanation"
+    }
+  ],
+  "technical_visualization": {
+    "data_flow": "directional_arrows between labeled boxes through intermediaries",
+    "timing_sequence": "ordered_arrows and left_to_right_pipelines with fragmentation sequences",
+    "state_changes": "distinct_labels and box_groupings with highlighting changes"
+  },
+  "audio_visual_sync": {
+    "animation_timing": "closely_follows_narration",
+    "timing_offset": "slight_before_or_exact_when_narrator_mentions",
+    "sound_effects": "minimal",
+    "emphasis": "voice_over_plus_subtle_motion",
+    "pace": "moderate - each visual stays visible long enough before transitioning"
+  },
+  "scene_structure": {
+    "introduction": "title_fade_in",
+    "base_layout": "main_diagram_appears",
+    "building_blocks": "incremental_labels_and_highlights",
+    "timing": "synchronized_with_narration",
+    "exit": "fade_out_or_cut_to_next"
+  },
+  "ai_generation_guidelines": {
+    "color_scheme": "dark_navy_charcoal_bg with bright_blue_green elements and yellow_orange_highlights",
+    "animation_style": "smooth line and diagram animations (fade/slide/draw-on) for protocol transitions",
+    "content_presentation": "client-server diagrams, header blocks, pipeline diagrams, frame layouts breaking down structure",
+    "animation_pace": "medium pace with step-by-step concept building, each staying visible during explanation",
+    "typography_rules": "clean sans-serif, headings large and bold, labels smaller but readable",
+    "structure_pattern": "title → base diagram → incremental labels → highlights, all synchronized with narration"
+  },
+  "implementation_notes": {
+    "tools_compatible": [
+      "Manim",
+      "Lottie",
+      "FFmpeg",
+      "Pika",
+      "Runway"
+    ],
+    "output_format": "MP4 video",
+    "resolution_recommended": "1920x1080 or 1280x720",
+    "framerate": "30fps or 60fps"
+  }
+}

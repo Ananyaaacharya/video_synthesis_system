@@ -1,0 +1,170 @@
+{
+  "title": "How HTTPS Encryption Works",
+  "total_duration": "150",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "duration": "10",
+      "narration": "Welcome to our video on HTTPS encryption. HTTPS, or Hypertext Transfer Protocol Secure, is a protocol used to secure data communication over the internet. It ensures that data exchanged between a client and a server remains confidential and tamper-proof. Let's explore how it works.",
+      "visual_description": "A dark background with a client box and a server box, connected by an arrow labeled 'HTTP'. The boxes and arrow are drawn smoothly over 5 seconds.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "arrow"
+      ],
+      "diagram_type": "client_server_interaction",
+      "animation_notes": "smooth_diagram_drawing",
+      "text_overlays": [
+        "Introduction to HTTPS"
+      ],
+      "highlighted_terms": [
+        "HTTPS",
+        "Hypertext Transfer Protocol Secure"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "duration": "12",
+      "narration": "When a client, like a web browser, wants to access a secure website, it initiates a connection to the server. This connection is established using a protocol called TLS, or Transport Layer Security.",
+      "visual_description": "The client box sends a 'hello' message to the server box, which responds with its digital certificate. The certificate is represented by a labeled box that slides in from the right.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "hello message",
+        "digital certificate"
+      ],
+      "diagram_type": "client_server_interaction",
+      "animation_notes": "slide_in",
+      "text_overlays": [
+        "TLS Handshake"
+      ],
+      "highlighted_terms": [
+        "TLS",
+        "Transport Layer Security"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "duration": "10",
+      "narration": "The digital certificate contains the server's public key and identity information. The client verifies the certificate and uses the public key to encrypt a random session key.",
+      "visual_description": "The digital certificate box opens to reveal the public key and identity information. The client box generates a random session key, represented by a small locked box, and encrypts it with the public key.",
+      "visual_elements": [
+        "digital certificate",
+        "public key",
+        "session key",
+        "locked box"
+      ],
+      "diagram_type": "data_structure",
+      "animation_notes": "fade_in",
+      "text_overlays": [
+        "Digital Certificate"
+      ],
+      "highlighted_terms": [
+        "public key",
+        "session key"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "duration": "12",
+      "narration": "The client sends the encrypted session key to the server, which decrypts it using its private key. Both the client and server now have the same session key, which is used to encrypt and decrypt all further communication.",
+      "visual_description": "The client box sends the encrypted session key to the server box, which decrypts it with its private key. The session key is represented by a small unlocked box that appears in both the client and server boxes.",
+      "visual_elements": [
+        "encrypted session key",
+        "private key",
+        "unlocked box"
+      ],
+      "diagram_type": "process_flow",
+      "animation_notes": "smooth_diagram_drawing",
+      "text_overlays": [
+        "Symmetric Encryption"
+      ],
+      "highlighted_terms": [
+        "session key",
+        "symmetric encryption"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "duration": "10",
+      "narration": "From this point on, all data exchanged between the client and server is encrypted using the session key. This ensures that even if an attacker intercepts the data, they won't be able to read or modify it without the session key.",
+      "visual_description": "The client and server boxes exchange encrypted data, represented by locked boxes with arrows between them. The arrows are labeled 'encrypted data'.",
+      "visual_elements": [
+        "encrypted data",
+        "locked boxes",
+        "arrows"
+      ],
+      "diagram_type": "network_diagram",
+      "animation_notes": "slide_in",
+      "text_overlays": [
+        "Encrypted Data Exchange"
+      ],
+      "highlighted_terms": [
+        "encrypted data"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "duration": "12",
+      "narration": "In summary, HTTPS encryption works by establishing a secure connection between a client and a server using TLS. The client and server exchange digital certificates, establish a session key, and use symmetric encryption to secure all further communication.",
+      "visual_description": "A summary diagram appears, showing the client and server boxes, the digital certificate, and the encrypted data exchange. The diagram is drawn smoothly over 5 seconds.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "digital certificate",
+        "encrypted data"
+      ],
+      "diagram_type": "system_architecture",
+      "animation_notes": "smooth_diagram_drawing",
+      "text_overlays": [
+        "Summary"
+      ],
+      "highlighted_terms": [
+        "HTTPS",
+        "TLS",
+        "symmetric encryption"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "duration": "10",
+      "narration": "By using HTTPS, websites can ensure that sensitive information, such as passwords and credit card numbers, is protected from unauthorized access. This is especially important for online transactions and sensitive data exchange.",
+      "visual_description": "A diagram showing a website with a lock icon, representing HTTPS. The lock icon is highlighted in yellow, and the website is labeled 'secure'.",
+      "visual_elements": [
+        "website",
+        "lock icon",
+        "secure label"
+      ],
+      "diagram_type": "data_flow_diagram",
+      "animation_notes": "fade_in",
+      "text_overlays": [
+        "Secure Website"
+      ],
+      "highlighted_terms": [
+        "HTTPS",
+        "secure"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "duration": "12",
+      "narration": "In conclusion, HTTPS encryption is a critical component of online security, and its use is essential for protecting sensitive information and ensuring the integrity of online transactions.",
+      "visual_description": "A final diagram appears, showing the client and server boxes, the digital certificate, and the encrypted data exchange. The diagram is labeled 'HTTPS Encryption' and is highlighted in yellow.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "digital certificate",
+        "encrypted data"
+      ],
+      "diagram_type": "network_diagram",
+      "animation_notes": "smooth_diagram_drawing",
+      "text_overlays": [
+        "Conclusion"
+      ],
+      "highlighted_terms": [
+        "HTTPS encryption",
+        "online security"
+      ]
+    }
+  ]
+}

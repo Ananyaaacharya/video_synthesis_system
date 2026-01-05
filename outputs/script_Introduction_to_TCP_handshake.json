@@ -1,0 +1,160 @@
+{
+  "title": "Introduction to TCP Handshake",
+  "total_duration": "150",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "duration": "15",
+      "narration": "Welcome to our introduction to the TCP handshake. The TCP handshake is a process used to establish a connection between a client and a server. It's a crucial step in ensuring reliable data transfer over the internet. Let's start by understanding the basics of client-server interactions.",
+      "visual_description": "A dark background with a client box and a server box, connected by arrows. The client and server boxes have labels and are highlighted in bright blue.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "arrows",
+        "labels"
+      ],
+      "diagram_type": "client_server_interaction",
+      "animation_notes": "The client and server boxes should fade in, followed by the arrows and labels sliding in.",
+      "text_overlays": [
+        "Introduction to TCP Handshake"
+      ],
+      "highlighted_terms": []
+    },
+    {
+      "scene_number": 2,
+      "duration": "12",
+      "narration": "The TCP handshake involves three steps: SYN, SYN-ACK, and ACK. The client initiates the connection by sending a SYN packet to the server.",
+      "visual_description": "A network diagram with the client sending a SYN packet to the server. The packet is highlighted in bright blue and has a label.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "SYN packet",
+        "arrows"
+      ],
+      "diagram_type": "network_diagram",
+      "animation_notes": "The SYN packet should draw on and then slide from the client to the server.",
+      "text_overlays": [
+        "Step 1: SYN"
+      ],
+      "highlighted_terms": [
+        "SYN"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "duration": "12",
+      "narration": "The server responds with a SYN-ACK packet, which includes its own SYN and an ACK for the client's SYN.",
+      "visual_description": "A network diagram with the server sending a SYN-ACK packet to the client. The packet is highlighted in bright blue and has a label.",
+      "visual_elements": [
+        "server box",
+        "client box",
+        "SYN-ACK packet",
+        "arrows"
+      ],
+      "diagram_type": "network_diagram",
+      "animation_notes": "The SYN-ACK packet should draw on and then slide from the server to the client.",
+      "text_overlays": [
+        "Step 2: SYN-ACK"
+      ],
+      "highlighted_terms": [
+        "SYN-ACK"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "duration": "12",
+      "narration": "The client responds with an ACK packet, which acknowledges the server's SYN. This completes the TCP handshake.",
+      "visual_description": "A network diagram with the client sending an ACK packet to the server. The packet is highlighted in bright blue and has a label.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "ACK packet",
+        "arrows"
+      ],
+      "diagram_type": "network_diagram",
+      "animation_notes": "The ACK packet should draw on and then slide from the client to the server.",
+      "text_overlays": [
+        "Step 3: ACK"
+      ],
+      "highlighted_terms": [
+        "ACK"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "duration": "15",
+      "narration": "Now that we've established a connection, data can be transferred between the client and server. The TCP handshake ensures that the connection is reliable and secure.",
+      "visual_description": "A system architecture diagram showing the client and server connected, with data flowing between them. The data is highlighted in bright blue.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "data flow",
+        "arrows"
+      ],
+      "diagram_type": "system_architecture",
+      "animation_notes": "The data flow should draw on and then animate, showing the data moving between the client and server.",
+      "text_overlays": [
+        "Reliable Data Transfer"
+      ],
+      "highlighted_terms": []
+    },
+    {
+      "scene_number": 6,
+      "duration": "10",
+      "narration": "In summary, the TCP handshake is a three-step process that establishes a connection between a client and a server. It's a crucial step in ensuring reliable data transfer over the internet.",
+      "visual_description": "A process flow diagram showing the three steps of the TCP handshake. The steps are highlighted in bright blue.",
+      "visual_elements": [
+        "process flow",
+        "steps",
+        "arrows"
+      ],
+      "diagram_type": "process_flow",
+      "animation_notes": "The process flow should draw on, highlighting each step in sequence.",
+      "text_overlays": [
+        "TCP Handshake Summary"
+      ],
+      "highlighted_terms": [
+        "TCP Handshake"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "duration": "10",
+      "narration": "The key terms to remember are SYN, SYN-ACK, and ACK. These terms are essential in understanding the TCP handshake process.",
+      "visual_description": "A data flow diagram with the key terms highlighted in yellow. The terms are connected by arrows and have labels.",
+      "visual_elements": [
+        "key terms",
+        "arrows",
+        "labels"
+      ],
+      "diagram_type": "data_flow_diagram",
+      "animation_notes": "The key terms should draw on, highlighting each term in sequence.",
+      "text_overlays": [
+        "Key Terms"
+      ],
+      "highlighted_terms": [
+        "SYN",
+        "SYN-ACK",
+        "ACK"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "duration": "10",
+      "narration": "By understanding the TCP handshake, you'll have a better grasp of how data is transferred over the internet. This knowledge is essential for anyone working in networking or cybersecurity.",
+      "visual_description": "A client-server interaction diagram with the client and server connected, showing data flowing between them. The data is highlighted in bright blue.",
+      "visual_elements": [
+        "client box",
+        "server box",
+        "data flow",
+        "arrows"
+      ],
+      "diagram_type": "client_server_interaction",
+      "animation_notes": "The data flow should draw on, showing the data moving between the client and server.",
+      "text_overlays": [
+        "Conclusion"
+      ],
+      "highlighted_terms": []
+    }
+  ]
+}
