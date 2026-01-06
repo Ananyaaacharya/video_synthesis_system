@@ -1,140 +1,191 @@
 {
-  "title": "How DNS Works: Uncovering the Domain Name System",
-  "total_duration": "150",
+  "title": "How DNS Works",
+  "total_duration": 120,
   "scenes": [
     {
       "scene_number": 1,
-      "duration": "10-15",
-      "narration": "Welcome to our video on how DNS works. The Domain Name System, or DNS, is a critical part of the internet infrastructure. It translates human-readable domain names into IP addresses that computers can understand. Let's start with the basics.",
-      "visual_description": "Dark background with a simple network diagram of a client and a server, connected by arrows",
-      "visual_elements": [
-        "client box",
-        "server box",
-        "arrows",
-        "labels"
-      ],
-      "diagram_type": "client_server_interaction",
-      "animation_notes": "Smooth diagram drawing with medium pace, fade_in for client and server boxes",
-      "text_overlays": [
-        "Introduction to DNS"
-      ],
-      "highlighted_terms": [
-        "DNS",
-        "Domain Name System"
+      "duration": 12,
+      "voiceover": "When you enter a website's URL, your device needs to find the server that hosts it. This is where DNS comes in. It's like a phonebook for the internet.",
+      "title_text": "Introduction",
+      "elements": [
+        {
+          "type": "box",
+          "label": "Client",
+          "position": "left",
+          "color": "blue"
+        },
+        {
+          "type": "box",
+          "label": "Server",
+          "position": "right",
+          "color": "cyan"
+        }
       ]
     },
     {
       "scene_number": 2,
-      "duration": "12-15",
-      "narration": "When you enter a website's URL into your browser, your computer sends a request to a DNS resolver. The resolver breaks down the domain name into its individual parts, such as the top-level domain and the domain name itself.",
-      "visual_description": "Process flow diagram showing the client sending a request to the DNS resolver, with labeled boxes for each part of the domain name",
-      "visual_elements": [
-        "client box",
-        "resolver box",
-        "arrows",
-        "labels"
-      ],
-      "diagram_type": "process_flow",
-      "animation_notes": "Slide_in for the resolver box, draw_on for the arrows and labels",
-      "text_overlays": [
-        "DNS Resolver",
-        "Domain Name Breakdown"
-      ],
-      "highlighted_terms": [
-        "DNS Resolver",
-        "Top-Level Domain"
+      "duration": 10,
+      "voiceover": "The client, usually your web browser, sends a request to the DNS resolver. The resolver's job is to find the IP address associated with the domain name.",
+      "title_text": "DNS Request",
+      "elements": [
+        {
+          "type": "box",
+          "label": "Client",
+          "position": "left",
+          "color": "blue"
+        },
+        {
+          "type": "box",
+          "label": "Resolver",
+          "position": "center",
+          "color": "green"
+        }
       ]
     },
     {
       "scene_number": 3,
-      "duration": "10-12",
-      "narration": "The DNS resolver then sends a query to a root DNS server, which directs it to a top-level domain server. This server contains information about the domain name and its associated IP address.",
-      "visual_description": "System architecture diagram showing the client, resolver, root DNS server, and top-level domain server, with arrows representing the query and response",
-      "visual_elements": [
-        "client box",
-        "resolver box",
-        "root DNS server box",
-        "top-level domain server box",
-        "arrows"
-      ],
-      "diagram_type": "system_architecture",
-      "animation_notes": "Fade_in for the root DNS server and top-level domain server boxes, slide_in for the arrows",
-      "text_overlays": [
-        "Root DNS Server",
-        "Top-Level Domain Server"
-      ],
-      "highlighted_terms": [
-        "Root DNS Server",
-        "Top-Level Domain"
+      "duration": 12,
+      "voiceover": "The DNS resolver breaks down the domain name into its components, such as the top-level domain and the domain name itself. It then sends the request to a root DNS server.",
+      "title_text": "Root DNS",
+      "elements": [
+        {
+          "type": "box",
+          "label": "Resolver",
+          "position": "left",
+          "color": "green"
+        },
+        {
+          "type": "box",
+          "label": "Root DNS",
+          "position": "right",
+          "color": "orange"
+        },
+        {
+          "type": "arrow",
+          "from": "Resolver",
+          "to": "Root DNS",
+          "label": "Request",
+          "color": "green"
+        }
       ]
     },
     {
       "scene_number": 4,
-      "duration": "12-15",
-      "narration": "The top-level domain server responds with the IP address of the authoritative name server for the domain. The resolver then sends a query to this name server, which returns the IP address of the website's server.",
-      "visual_description": "Data flow diagram showing the query and response between the resolver, top-level domain server, and authoritative name server",
-      "visual_elements": [
-        "resolver box",
-        "top-level domain server box",
-        "authoritative name server box",
-        "arrows",
-        "labels"
-      ],
-      "diagram_type": "data_flow_diagram",
-      "animation_notes": "Draw_on for the arrows and labels, slide_in for the authoritative name server box",
-      "text_overlays": [
-        "Authoritative Name Server",
-        "IP Address Resolution"
-      ],
-      "highlighted_terms": [
-        "Authoritative Name Server",
-        "IP Address"
+      "duration": 12,
+      "voiceover": "The root DNS server directs the request to a top-level domain server, which then points to the domain's name server. This name server has the IP address we're looking for.",
+      "title_text": "Name Server",
+      "elements": [
+        {
+          "type": "box",
+          "label": "Root DNS",
+          "position": "top-left",
+          "color": "orange"
+        },
+        {
+          "type": "box",
+          "label": "TLD Server",
+          "position": "center",
+          "color": "yellow"
+        },
+        {
+          "type": "box",
+          "label": "Name Server",
+          "position": "top-right",
+          "color": "cyan"
+        }
       ]
     },
     {
       "scene_number": 5,
-      "duration": "10-12",
-      "narration": "Finally, the resolver returns the IP address of the website's server to the client, which can then establish a connection and access the website.",
-      "visual_description": "Client-server interaction diagram showing the client receiving the IP address and establishing a connection with the server",
-      "visual_elements": [
-        "client box",
-        "server box",
-        "arrows",
-        "labels"
-      ],
-      "diagram_type": "client_server_interaction",
-      "animation_notes": "Fade_in for the server box, slide_in for the arrows and labels",
-      "text_overlays": [
-        "Connection Establishment"
-      ],
-      "highlighted_terms": [
-        "IP Address",
-        "Server Connection"
+      "duration": 12,
+      "voiceover": "The name server returns the IP address to the DNS resolver, which then caches the result and returns it to the client. The client can now connect to the server using the IP address.",
+      "title_text": "IP Address",
+      "elements": [
+        {
+          "type": "box",
+          "label": "Name Server",
+          "position": "left",
+          "color": "cyan"
+        },
+        {
+          "type": "box",
+          "label": "Resolver",
+          "position": "center",
+          "color": "green"
+        },
+        {
+          "type": "box",
+          "label": "Client",
+          "position": "right",
+          "color": "blue"
+        },
+        {
+          "type": "arrow",
+          "from": "Name Server",
+          "to": "Resolver",
+          "label": "Response",
+          "color": "green"
+        }
       ]
     },
     {
       "scene_number": 6,
-      "duration": "10-12",
-      "narration": "In summary, DNS is a complex system that translates domain names into IP addresses, allowing us to access websites and online services easily. It involves a series of queries and responses between the client, resolver, and various DNS servers.",
-      "visual_description": "Network diagram showing the entire DNS process, with labeled boxes and arrows representing the queries and responses",
-      "visual_elements": [
-        "client box",
-        "resolver box",
-        "root DNS server box",
-        "top-level domain server box",
-        "authoritative name server box",
-        "server box",
-        "arrows",
-        "labels"
-      ],
-      "diagram_type": "network_diagram",
-      "animation_notes": "Smooth diagram drawing with medium pace, fade_in for all boxes and arrows",
-      "text_overlays": [
-        "DNS Overview"
-      ],
-      "highlighted_terms": [
-        "DNS",
-        "Domain Name System"
+      "duration": 12,
+      "voiceover": "This process usually happens quickly, often in a matter of milliseconds. DNS caching also helps speed up the process by storing frequently accessed records.",
+      "title_text": "DNS Caching",
+      "elements": [
+        {
+          "type": "box",
+          "label": "Resolver",
+          "position": "left",
+          "color": "green"
+        },
+        {
+          "type": "box",
+          "label": "Cache",
+          "position": "right",
+          "color": "yellow"
+        },
+        {
+          "type": "text",
+          "label": "Frequently Accessed Records",
+          "position": "bottom",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "scene_number": 7,
+      "duration": 10,
+      "voiceover": "In summary, DNS works by breaking down a domain name into its components and querying a series of servers to find the associated IP address.",
+      "title_text": "Summary",
+      "elements": [
+        {
+          "type": "box",
+          "label": "Domain",
+          "position": "left",
+          "color": "blue"
+        },
+        {
+          "type": "box",
+          "label": "IP Address",
+          "position": "right",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "scene_number": 8,
+      "duration": 10,
+      "voiceover": "This process is crucial for the functioning of the internet, allowing us to access websites and online services using easy-to-remember domain names instead of difficult-to-remember IP addresses.",
+      "title_text": "Conclusion",
+      "elements": [
+        {
+          "type": "text",
+          "label": "DNS: The Internet's Phonebook",
+          "position": "center",
+          "color": "green"
+        }
       ]
     }
   ]

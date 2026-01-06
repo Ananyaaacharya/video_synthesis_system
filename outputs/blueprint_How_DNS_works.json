@@ -1,9 +1,12 @@
 {
   "video_metadata": {
-    "title": "How DNS Works: Uncovering the Domain Name System",
-    "resolution": "1920x1080",
+    "title": "How DNS Works",
+    "resolution": [
+      1920,
+      1080
+    ],
     "fps": 30,
-    "total_duration": "150"
+    "total_duration": 120
   },
   "style_config": {
     "video_reference": {
@@ -185,690 +188,265 @@
   "scenes": [
     {
       "scene_number": 1,
-      "storyboard_description": "Dark background with a simple network diagram of a client and a server, connected by arrows",
+      "duration": 12,
+      "title_text": "Introduction",
+      "voiceover": "When you enter a website's URL, your device needs to find the server that hosts it. This is where DNS comes in. It's like a phonebook for the internet.",
       "elements": [
         {
-          "type": "shape",
-          "content": "client box",
-          "position": {
-            "x": 500,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
+          "type": "box",
+          "label": "Client",
+          "x": 480,
+          "y": 540,
+          "width": 240,
+          "height": 140,
           "color": "#1e90ff",
-          "entry_time": 0.5,
-          "animation": "fade_in"
+          "entry_time": 0.3
         },
         {
-          "type": "shape",
-          "content": "server box",
-          "position": {
-            "x": 1300,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
+          "type": "box",
+          "label": "Server",
+          "x": 1440,
+          "y": 540,
+          "width": 240,
+          "height": 140,
           "color": "#00bcd4",
-          "entry_time": 1.0,
-          "animation": "fade_in"
-        },
-        {
-          "type": "arrow",
-          "content": "connection arrow",
-          "position": {
-            "x": 700,
-            "y": 475
-          },
-          "size": {
-            "width": 600,
-            "height": 0
-          },
-          "color": "#1e90ff",
-          "entry_time": 1.5,
-          "animation": "draw_on"
-        },
-        {
-          "type": "label",
-          "content": "Client",
-          "position": {
-            "x": 550,
-            "y": 350
-          },
-          "size": {
-            "width": 100,
-            "height": 50
-          },
-          "color": "#ffd700",
-          "entry_time": 2.0,
-          "animation": "slide_in"
-        },
-        {
-          "type": "label",
-          "content": "Server",
-          "position": {
-            "x": 1350,
-            "y": 350
-          },
-          "size": {
-            "width": 100,
-            "height": 50
-          },
-          "color": "#ffd700",
-          "entry_time": 2.5,
-          "animation": "slide_in"
+          "entry_time": 0.3
         }
-      ],
-      "transitions": [
-        {
-          "from_element": "element_0",
-          "to_element": "element_1",
-          "type": "arrow",
-          "timing": 2.0
-        }
-      ],
-      "text_overlays": [
-        {
-          "text": "Introduction to DNS",
-          "position": "top",
-          "timing": 0.5,
-          "duration": 3.0
-        }
-      ],
-      "narration_timing": {
-        "start": 0.0,
-        "text": "Welcome to our video on how DNS works. The Domain Name System, or DNS, is a critical part of the internet infrastructure. It translates human-readable domain names into IP addresses that computers can understand. Let's start with the basics.",
-        "end": 12.5
-      }
+      ]
     },
     {
       "scene_number": 2,
-      "storyboard_description": "Process flow diagram showing the client sending a request to the DNS resolver",
+      "duration": 10,
+      "title_text": "DNS Request",
+      "voiceover": "The client, usually your web browser, sends a request to the DNS resolver. The resolver's job is to find the IP address associated with the domain name.",
       "elements": [
         {
-          "type": "shape",
-          "content": "client box",
-          "position": {
-            "x": 500,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
+          "type": "box",
+          "label": "Client",
+          "x": 480,
+          "y": 540,
+          "width": 240,
+          "height": 140,
           "color": "#1e90ff",
-          "entry_time": 0.5,
-          "animation": "fade_in"
+          "entry_time": 0.3
         },
         {
-          "type": "shape",
-          "content": "DNS resolver box",
-          "position": {
-            "x": 900,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#00bcd4",
-          "entry_time": 1.0,
-          "animation": "fade_in"
-        },
-        {
-          "type": "arrow",
-          "content": "connection arrow",
-          "position": {
-            "x": 700,
-            "y": 475
-          },
-          "size": {
-            "width": 200,
-            "height": 0
-          },
-          "color": "#ffd700",
-          "entry_time": 1.5,
-          "animation": "draw_on"
-        },
-        {
-          "type": "label",
-          "content": "Domain Name",
-          "position": {
-            "x": 500,
-            "y": 250
-          },
-          "size": {
-            "width": 100,
-            "height": 50
-          },
-          "color": "#1e90ff",
-          "entry_time": 2.0,
-          "animation": "slide_in"
-        },
-        {
-          "type": "label",
-          "content": "Top-Level Domain",
-          "position": {
-            "x": 900,
-            "y": 250
-          },
-          "size": {
-            "width": 150,
-            "height": 50
-          },
-          "color": "#00bcd4",
-          "entry_time": 2.5,
-          "animation": "slide_in"
+          "type": "box",
+          "label": "Resolver",
+          "x": 960,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#4caf50",
+          "entry_time": 0.3
         }
-      ],
-      "transitions": [
-        {
-          "from_element": "element_0",
-          "to_element": "element_1",
-          "type": "arrow",
-          "timing": 1.5
-        }
-      ],
-      "text_overlays": [
-        {
-          "text": "DNS Resolver",
-          "position": "top",
-          "timing": 0.5,
-          "duration": 3.0
-        }
-      ],
-      "narration_timing": {
-        "start": 0.0,
-        "text": "When you enter a website's URL into your browser, your computer sends a request to a DNS resolver. The resolver breaks down the domain name into its individual parts, such as the top-level domain and the domain name itself.",
-        "end": 12.5
-      }
+      ]
     },
     {
       "scene_number": 3,
-      "storyboard_description": "System architecture diagram showing the client, resolver, root DNS server, and top-level domain server, with arrows representing the query and response",
+      "duration": 12,
+      "title_text": "Root DNS",
+      "voiceover": "The DNS resolver breaks down the domain name into its components, such as the top-level domain and the domain name itself. It then sends the request to a root DNS server.",
       "elements": [
         {
-          "type": "shape",
-          "content": "client box",
-          "position": {
-            "x": 500,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#1e90ff",
-          "entry_time": 0.5,
-          "animation": "fade_in"
+          "type": "box",
+          "label": "Resolver",
+          "x": 480,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#4caf50",
+          "entry_time": 0.3
         },
         {
-          "type": "shape",
-          "content": "resolver box",
-          "position": {
-            "x": 800,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#1e90ff",
-          "entry_time": 1.0,
-          "animation": "fade_in"
-        },
-        {
-          "type": "shape",
-          "content": "root DNS server box",
-          "position": {
-            "x": 1200,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#00bcd4",
-          "entry_time": 1.5,
-          "animation": "fade_in"
+          "type": "box",
+          "label": "Root DNS",
+          "x": 1440,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#ff9800",
+          "entry_time": 0.3
         },
         {
           "type": "arrow",
-          "content": "query arrow",
-          "position": {
-            "x": 700,
-            "y": 475
-          },
-          "size": {
-            "width": 300,
-            "height": 0
-          },
-          "color": "#ffd700",
-          "entry_time": 2.0,
-          "animation": "draw_on"
-        },
-        {
-          "type": "arrow",
-          "content": "response arrow",
-          "position": {
-            "x": 1000,
-            "y": 475
-          },
-          "size": {
-            "width": 200,
-            "height": 0
-          },
-          "color": "#ffd700",
-          "entry_time": 2.5,
-          "animation": "draw_on"
+          "label": "Request",
+          "x1": 600,
+          "y1": 540,
+          "x2": 1320,
+          "y2": 540,
+          "color": "#4caf50",
+          "entry_time": 1.0
         }
-      ],
-      "transitions": [
-        {
-          "from_element": "element_0",
-          "to_element": "element_1",
-          "type": "arrow",
-          "timing": 2.0
-        },
-        {
-          "from_element": "element_1",
-          "to_element": "element_2",
-          "type": "arrow",
-          "timing": 2.5
-        }
-      ],
-      "text_overlays": [
-        {
-          "text": "Client",
-          "position": {
-            "x": 500,
-            "y": 350
-          },
-          "timing": 0.5,
-          "duration": 3.0
-        },
-        {
-          "text": "Resolver",
-          "position": {
-            "x": 800,
-            "y": 350
-          },
-          "timing": 1.0,
-          "duration": 3.0
-        },
-        {
-          "text": "Root DNS Server",
-          "position": {
-            "x": 1200,
-            "y": 350
-          },
-          "timing": 1.5,
-          "duration": 3.0
-        }
-      ],
-      "narration_timing": {
-        "start": 0.0,
-        "text": "The DNS resolver then sends a query to a root DNS server, which directs it to a top-level domain server. This server contains information about the domain name and its associated IP address.",
-        "end": 12.0
-      }
+      ]
     },
     {
       "scene_number": 4,
-      "storyboard_description": "Data flow diagram showing the query and response between the resolver, top-level domain server, and authoritative name server",
+      "duration": 12,
+      "title_text": "Name Server",
+      "voiceover": "The root DNS server directs the request to a top-level domain server, which then points to the domain's name server. This name server has the IP address we're looking for.",
       "elements": [
         {
-          "type": "shape",
-          "content": "resolver box",
-          "position": {
-            "x": 500,
-            "y": 300
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#1e90ff",
-          "entry_time": 0.5,
-          "animation": "fade_in"
+          "type": "box",
+          "label": "Root DNS",
+          "x": 480,
+          "y": 350,
+          "width": 240,
+          "height": 140,
+          "color": "#ff9800",
+          "entry_time": 0.3
         },
         {
-          "type": "shape",
-          "content": "top-level domain server box",
-          "position": {
-            "x": 900,
-            "y": 300
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
+          "type": "box",
+          "label": "TLD Server",
+          "x": 960,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#ffd700",
+          "entry_time": 0.3
+        },
+        {
+          "type": "box",
+          "label": "Name Server",
+          "x": 1440,
+          "y": 350,
+          "width": 240,
+          "height": 140,
           "color": "#00bcd4",
-          "entry_time": 1.0,
-          "animation": "fade_in"
-        },
-        {
-          "type": "arrow",
-          "content": "query arrow",
-          "position": {
-            "x": 650,
-            "y": 375
-          },
-          "size": {
-            "width": 250,
-            "height": 0
-          },
-          "color": "#1e90ff",
-          "entry_time": 1.5,
-          "animation": "draw_on"
-        },
-        {
-          "type": "shape",
-          "content": "authoritative name server box",
-          "position": {
-            "x": 1300,
-            "y": 300
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#00bcd4",
-          "entry_time": 2.0,
-          "animation": "fade_in"
-        },
-        {
-          "type": "arrow",
-          "content": "response arrow",
-          "position": {
-            "x": 1100,
-            "y": 375
-          },
-          "size": {
-            "width": 200,
-            "height": 0
-          },
-          "color": "#00bcd4",
-          "entry_time": 2.5,
-          "animation": "draw_on"
+          "entry_time": 0.3
         }
-      ],
-      "transitions": [
-        {
-          "from_element": "element_0",
-          "to_element": "element_1",
-          "type": "arrow",
-          "timing": 1.5
-        },
-        {
-          "from_element": "element_1",
-          "to_element": "element_3",
-          "type": "arrow",
-          "timing": 2.5
-        }
-      ],
-      "text_overlays": [
-        {
-          "text": "Resolver",
-          "position": {
-            "x": 500,
-            "y": 250
-          },
-          "timing": 0.5,
-          "duration": 3.0,
-          "color": "#ffd700"
-        },
-        {
-          "text": "Top-Level Domain Server",
-          "position": {
-            "x": 900,
-            "y": 250
-          },
-          "timing": 1.0,
-          "duration": 3.0,
-          "color": "#ffd700"
-        },
-        {
-          "text": "Authoritative Name Server",
-          "position": {
-            "x": 1300,
-            "y": 250
-          },
-          "timing": 2.0,
-          "duration": 3.0,
-          "color": "#ffd700"
-        }
-      ],
-      "narration_timing": {
-        "start": 0.0,
-        "text": "The top-level domain server responds with the IP address of the authoritative name server for the domain. The resolver then sends a query to this name server, which returns the IP address of the website's server.",
-        "end": 12.0
-      }
+      ]
     },
     {
       "scene_number": 5,
-      "storyboard_description": "Client-server interaction diagram showing the client receiving the IP address and establishing a connection with the server",
+      "duration": 12,
+      "title_text": "IP Address",
+      "voiceover": "The name server returns the IP address to the DNS resolver, which then caches the result and returns it to the client. The client can now connect to the server using the IP address.",
       "elements": [
         {
-          "type": "shape",
-          "content": "client box",
-          "position": {
-            "x": 500,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#1e90ff",
-          "entry_time": 0.5,
-          "animation": "fade_in"
-        },
-        {
-          "type": "shape",
-          "content": "server box",
-          "position": {
-            "x": 1300,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
+          "type": "box",
+          "label": "Name Server",
+          "x": 480,
+          "y": 540,
+          "width": 240,
+          "height": 140,
           "color": "#00bcd4",
-          "entry_time": 1.0,
-          "animation": "fade_in"
+          "entry_time": 0.3
+        },
+        {
+          "type": "box",
+          "label": "Resolver",
+          "x": 960,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#4caf50",
+          "entry_time": 0.3
+        },
+        {
+          "type": "box",
+          "label": "Client",
+          "x": 1440,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#1e90ff",
+          "entry_time": 0.3
         },
         {
           "type": "arrow",
-          "content": "connection arrow",
-          "position": {
-            "x": 700,
-            "y": 475
-          },
-          "size": {
-            "width": 600,
-            "height": 0
-          },
-          "color": "#ffd700",
-          "entry_time": 1.5,
-          "animation": "draw_on"
-        },
-        {
-          "type": "label",
-          "content": "IP Address",
-          "position": {
-            "x": 900,
-            "y": 550
-          },
-          "size": {
-            "width": 100,
-            "height": 20
-          },
-          "color": "#ffd700",
-          "entry_time": 2.0,
-          "animation": "slide_in"
+          "label": "Response",
+          "x1": 600,
+          "y1": 540,
+          "x2": 840,
+          "y2": 540,
+          "color": "#4caf50",
+          "entry_time": 1.0
         }
-      ],
-      "transitions": [
-        {
-          "from_element": "element_0",
-          "to_element": "element_1",
-          "type": "arrow",
-          "timing": 2.0
-        }
-      ],
-      "text_overlays": [
-        {
-          "text": "Connection Establishment",
-          "position": "top",
-          "timing": 0.5,
-          "duration": 3.0
-        },
-        {
-          "text": "Client Receives IP Address",
-          "position": "bottom",
-          "timing": 2.5,
-          "duration": 2.0
-        }
-      ],
-      "narration_timing": {
-        "start": 0.0,
-        "text": "Finally, the resolver returns the IP address of the website's server to the client, which can then establish a connection and access the website.",
-        "end": 11.0
-      }
+      ]
     },
     {
       "scene_number": 6,
-      "storyboard_description": "Network diagram showing the entire DNS process with labeled boxes and arrows",
+      "duration": 12,
+      "title_text": "DNS Caching",
+      "voiceover": "This process usually happens quickly, often in a matter of milliseconds. DNS caching also helps speed up the process by storing frequently accessed records.",
       "elements": [
         {
-          "type": "shape",
-          "content": "client box",
-          "position": {
-            "x": 500,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#1e90ff",
-          "entry_time": 0.5,
-          "animation": "fade_in"
+          "type": "box",
+          "label": "Resolver",
+          "x": 480,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#4caf50",
+          "entry_time": 0.3
         },
         {
-          "type": "shape",
-          "content": "resolver box",
-          "position": {
-            "x": 900,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
+          "type": "box",
+          "label": "Cache",
+          "x": 1440,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#ffd700",
+          "entry_time": 0.3
+        },
+        {
+          "type": "text",
+          "content": "Frequently Accessed Records",
+          "x": 960,
+          "y": 300,
+          "color": "#1e90ff",
+          "size": 44,
+          "entry_time": 0.0
+        }
+      ]
+    },
+    {
+      "scene_number": 7,
+      "duration": 10,
+      "title_text": "Summary",
+      "voiceover": "In summary, DNS works by breaking down a domain name into its components and querying a series of servers to find the associated IP address.",
+      "elements": [
+        {
+          "type": "box",
+          "label": "Domain",
+          "x": 480,
+          "y": 540,
+          "width": 240,
+          "height": 140,
+          "color": "#1e90ff",
+          "entry_time": 0.3
+        },
+        {
+          "type": "box",
+          "label": "IP Address",
+          "x": 1440,
+          "y": 540,
+          "width": 240,
+          "height": 140,
           "color": "#00bcd4",
-          "entry_time": 1.0,
-          "animation": "fade_in"
-        },
-        {
-          "type": "shape",
-          "content": "DNS server box",
-          "position": {
-            "x": 1300,
-            "y": 400
-          },
-          "size": {
-            "width": 200,
-            "height": 150
-          },
-          "color": "#1e90ff",
-          "entry_time": 1.5,
-          "animation": "fade_in"
-        },
-        {
-          "type": "arrow",
-          "content": "client to resolver",
-          "position": {
-            "x": 600,
-            "y": 475
-          },
-          "size": {
-            "width": 300,
-            "height": 0
-          },
-          "color": "#ffd700",
-          "entry_time": 2.0,
-          "animation": "draw_on"
-        },
-        {
-          "type": "arrow",
-          "content": "resolver to DNS server",
-          "position": {
-            "x": 1000,
-            "y": 475
-          },
-          "size": {
-            "width": 300,
-            "height": 0
-          },
-          "color": "#ffd700",
-          "entry_time": 2.5,
-          "animation": "draw_on"
+          "entry_time": 0.3
         }
-      ],
-      "transitions": [
+      ]
+    },
+    {
+      "scene_number": 8,
+      "duration": 10,
+      "title_text": "Conclusion",
+      "voiceover": "This process is crucial for the functioning of the internet, allowing us to access websites and online services using easy-to-remember domain names instead of difficult-to-remember IP addresses.",
+      "elements": [
         {
-          "from_element": "element_0",
-          "to_element": "element_1",
-          "type": "arrow",
-          "timing": 2.0
-        },
-        {
-          "from_element": "element_1",
-          "to_element": "element_2",
-          "type": "arrow",
-          "timing": 2.5
+          "type": "text",
+          "content": "DNS: The Internet's Phonebook",
+          "x": 960,
+          "y": 540,
+          "color": "#4caf50",
+          "size": 44,
+          "entry_time": 0.0
         }
-      ],
-      "text_overlays": [
-        {
-          "text": "Client",
-          "position": {
-            "x": 500,
-            "y": 350
-          },
-          "timing": 0.5,
-          "duration": 10.0
-        },
-        {
-          "text": "Resolver",
-          "position": {
-            "x": 900,
-            "y": 350
-          },
-          "timing": 1.0,
-          "duration": 10.0
-        },
-        {
-          "text": "DNS Server",
-          "position": {
-            "x": 1300,
-            "y": 350
-          },
-          "timing": 1.5,
-          "duration": 10.0
-        }
-      ],
-      "narration_timing": {
-        "start": 0.0,
-        "text": "In summary, DNS is a complex system that translates domain names into IP addresses, allowing us to access websites and online services easily. It involves a series of queries and responses between the client, resolver, and various DNS servers.",
-        "end": 10.0
-      }
+      ]
     }
   ]
 }

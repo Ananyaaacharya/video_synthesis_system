@@ -1,244 +1,291 @@
-from moviepy import *
+from moviepy import VideoClip, AudioFileClip, concatenate_videoclips, CompositeAudioClip
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 import json
 import os
+from gtts import gTTS
 
 class SimpleVideoGenerator:
     def __init__(self):
         self.fps = 30
         self.resolution = (1920, 1080)
+        self.bg_color = (18, 20, 32)
     
     def generate_video(self, blueprint_file, output_name):
-        """Generate video from blueprint using MoviePy"""
-        
-        print(f"\n🎬 Starting video generation...")
-        print(f"Blueprint: {blueprint_file}")
+        print(f"\n🎬 Starting high-quality video generation...")
         
         with open(blueprint_file, 'r', encoding='utf-8') as f:
             blueprint = json.load(f)
         
-        print(f"Total scenes to render: {len(blueprint['scenes'])}")
-        
         scene_clips = []
+        total_scenes = len(blueprint['scenes'])
         
         for i, scene_bp in enumerate(blueprint['scenes']):
-            print(f"  Rendering scene {i+1}/{len(blueprint['scenes'])}...")
+            print(f"  🎞️  Rendering scene {i+1}/{total_scenes}...")
             clip = self.create_scene_clip(scene_bp, blueprint['style_config'])
             scene_clips.append(clip)
         
-        # Concatenate all scenes
-        print("Combining scenes...")
-        final_video = concatenate_videoclips(scene_clips)
+        print("  🔗 Combining scenes...")
+        final_video = concatenate_videoclips(scene_clips, method="compose")
         
-        # Write to file
         output_path = f"outputs/{output_name}.mp4"
-        print(f"Writing video file: {output_path}")
+        print(f"  💾 Writing video file...")
         
         final_video.write_videofile(
             output_path,
             fps=self.fps,
             codec='libx264',
             audio_codec='aac',
-            temp_audiofile='temp-audio.m4a',
-            remove_temp=True
+            bitrate='5000k',
+            preset='medium'
         )
         
-        print(f"\n✓ Video saved: {output_path}")
+        print(f"\n✅ Video completed: {output_path}")
+        
+        # Cleanup
+        for i in range(total_scenes):
+            temp_file = f"outputs/temp_audio_{i+1}.mp3"
+            if os.path.exists(temp_file):
+                try:
+                    os.remove(temp_file)
+                except:
+                    pass
+        
         return output_path
     
     def create_scene_clip(self, scene_bp, style_config):
-        """Create a clip for one scene"""
+        duration = float(scene_bp['duration'])
         
-        # Get duration from narration timing
-        duration = float(scene_bp['narration_timing']['end']) - float(scene_bp['narration_timing']['start'])
-        
-        # Ensure minimum duration
-        if duration < 3:
-            duration = 5
-        
-        # Get background color
-        bg_color = self.hex_to_rgb(
-            style_config.get('color_palette', {}).get('background', {}).get('primary', '#121420')
+        # Generate voiceover first
+        voiceover_file = self.generate_voiceover(
+            scene_bp['voiceover'],
+            scene_bp['scene_number']
         )
         
-        def make_frame(t):
-            """Generate frame at time t"""
-            # Create blank frame
-            img = Image.new('RGB', self.resolution, color=bg_color)
-            draw = ImageDraw.Draw(img)
-            
-            # Draw elements based on timing
-            for element in scene_bp.get('elements', []):
-                entry_time = float(element.get('entry_time', 0))
-                if t >= entry_time:
-                    self.draw_element(draw, element, t - entry_time, style_config)
-            
-            # Add text overlays
-            for text_overlay in scene_bp.get('text_overlays', []):
-                timing = float(text_overlay.get('timing', 0))
-                duration_overlay = float(text_overlay.get('duration', 5))
-                if timing <= t <= timing + duration_overlay:
-                    self.draw_text_overlay(draw, text_overlay, style_config)
-            
-            # Add narration text at bottom
-            narration = scene_bp['narration_timing']['text']
-            self.draw_narration(draw, narration, style_config)
-            
-            return np.array(img)
-        
-        clip = VideoClip(make_frame, duration=duration)
-        return clip
-    
-    def draw_element(self, draw, element, elapsed_time, style_config):
-        """Draw a single element"""
-        
-        x = int(element['position']['x'])
-        y = int(element['position']['y'])
-        w = int(element['size']['width'])
-        h = int(element['size']['height'])
-        
-        # Get color
-        try:
-            color = self.hex_to_rgb(element['color'])
-        except:
-            # Default to primary blue from style
-            color = self.hex_to_rgb(
-                style_config.get('color_palette', {}).get('primary_colors', {}).get('blue', '#1e90ff')
-            )
-        
-        # Apply fade-in animation
-        alpha = 255
-        if element.get('animation') == 'fade_in' and elapsed_time < 1:
-            alpha = int(elapsed_time * 255)
-        
-        # Draw based on type
-        element_type = element.get('type', 'shape')
-        
-        if element_type == 'shape':
-            content = element.get('content', '').lower()
-            if 'rectangle' in content or 'box' in content:
-                draw.rectangle([x, y, x+w, y+h], fill=color, outline=color, width=3)
-            elif 'circle' in content:
-                draw.ellipse([x, y, x+w, y+h], fill=color, outline=color, width=3)
-            else:
-                # Default to rectangle
-                draw.rectangle([x, y, x+w, y+h], fill=color, outline=color, width=3)
-        
-        elif element_type == 'text':
+        # Adjust duration to audio if exists
+        if voiceover_file and os.path.exists(voiceover_file):
             try:
-                font = ImageFont.truetype("arial.ttf", 30)
+                audio = AudioFileClip(voiceover_file)
+                if audio.duration > duration:
+                    duration = audio.duration + 0.5  # Add 0.5s padding
+            except:
+                audio = None
+        else:
+            audio = None
+        
+        # Create visual clip with final duration
+        def frame_func(t):
+            return self.make_frame(t, scene_bp, style_config, duration)
+        
+        visual_clip = VideoClip(frame_func, duration=duration)
+        
+        # Attach audio if available
+        if audio:
+            try:
+                visual_clip.audio = audio
+                print(f"    ✓ Audio attached ({audio.duration:.1f}s)")
+            except Exception as e:
+                print(f"    ⚠️  Audio attachment failed: {e}")
+        
+        return visual_clip
+    
+    def make_frame(self, t, scene_bp, style_config, total_duration):
+        img = Image.new('RGB', self.resolution, color=self.bg_color)
+        draw = ImageDraw.Draw(img)
+        
+        # Draw title
+        self.draw_title(draw, scene_bp.get('title_text', ''))
+        
+        # Draw elements with timing
+        for elem in scene_bp['elements']:
+            entry_time = elem.get('entry_time', 0)
+            if t >= entry_time:
+                fade_progress = min(1.0, (t - entry_time) * 2)
+                self.draw_element(draw, elem, fade_progress)
+        
+        return np.array(img)
+    
+    def draw_title(self, draw, title):
+        if not title:
+            return
+        
+        try:
+            font = ImageFont.truetype("arial.ttf", 64)
+        except:
+            font = ImageFont.load_default()
+        
+        bbox = draw.textbbox((0, 0), title, font=font)
+        text_width = bbox[2] - bbox[0]
+        
+        x = (self.resolution[0] - text_width) // 2
+        y = 60
+        
+        # Outline
+        for dx in [-2, 0, 2]:
+            for dy in [-2, 0, 2]:
+                if dx != 0 or dy != 0:
+                    draw.text((x+dx, y+dy), title, fill=(0, 0, 0), font=font)
+        
+        draw.text((x, y), title, fill=(255, 215, 0), font=font)
+    
+    def draw_element(self, draw, elem, fade):
+        elem_type = elem.get('type', 'box')
+        
+        if elem_type == 'box':
+            self.draw_box(draw, elem, fade)
+        elif elem_type == 'arrow':
+            self.draw_arrow(draw, elem, fade)
+        elif elem_type == 'text':
+            self.draw_text_element(draw, elem, fade)
+    
+    def draw_box(self, draw, elem, fade):
+        x = int(elem['x'])
+        y = int(elem['y'])
+        w = int(elem['width'])
+        h = int(elem['height'])
+        
+        color = self.hex_to_rgb(elem.get('color', '#1e90ff'))
+        
+        # Box coordinates (centered on x, y)
+        left = x - w // 2
+        top = y - h // 2
+        right = x + w // 2
+        bottom = y + h // 2
+        
+        # Draw box outline
+        draw.rectangle([left, top, right, bottom], outline=color, width=5)
+        
+        # Draw label (centered in box)
+        label = str(elem.get('label', ''))
+        if label and fade > 0.5:
+            try:
+                font = ImageFont.truetype("arial.ttf", 40)
             except:
                 font = ImageFont.load_default()
-            draw.text((x, y), element.get('content', ''), fill=color, font=font)
-        
-        elif element_type == 'arrow':
-            # Simple arrow (line with triangle)
-            end_x = x + w
-            end_y = y + h
-            draw.line([x, y, end_x, end_y], fill=color, width=5)
-            # Arrow head
-            draw.polygon([(end_x, end_y), (end_x-20, end_y-10), (end_x-20, end_y+10)], fill=color)
-    
-    def draw_text_overlay(self, draw, text_overlay, style_config):
-        """Draw text overlay"""
-        
-        try:
-            font = ImageFont.truetype("arial.ttf", 60)
-        except:
-            font = ImageFont.load_default()
-        
-        text = text_overlay.get('text', '')
-        
-        # Get text color from style
-        text_color = self.hex_to_rgb(
-            style_config.get('color_palette', {}).get('text_colors', {}).get('primary', '#ffffff')
-        )
-        
-        # Calculate position
-        position_type = text_overlay.get('position', 'center')
-        
-        # Get text size
-        bbox = draw.textbbox((0, 0), text, font=font)
-        text_width = bbox[2] - bbox[0]
-        text_height = bbox[3] - bbox[1]
-        
-        if position_type == 'top':
-            position = ((self.resolution[0] - text_width) // 2, 100)
-        elif position_type == 'center':
-            position = ((self.resolution[0] - text_width) // 2, (self.resolution[1] - text_height) // 2)
-        else:  # bottom
-            position = ((self.resolution[0] - text_width) // 2, self.resolution[1] - 200)
-        
-        # Draw text with outline for better visibility
-        outline_color = (0, 0, 0)
-        for adj in range(-2, 3):
-            for adj2 in range(-2, 3):
-                draw.text((position[0]+adj, position[1]+adj2), text, fill=outline_color, font=font)
-        draw.text(position, text, fill=text_color, font=font)
-    
-    def draw_narration(self, draw, narration, style_config):
-        """Draw narration text at bottom of screen"""
-        
-        try:
-            font = ImageFont.truetype("arial.ttf", 28)
-        except:
-            font = ImageFont.load_default()
-        
-        # Get text color
-        text_color = self.hex_to_rgb(
-            style_config.get('color_palette', {}).get('text_colors', {}).get('primary', '#ffffff')
-        )
-        
-        # Wrap text if too long
-        max_width = self.resolution[0] - 200
-        words = narration.split()
-        lines = []
-        current_line = []
-        
-        for word in words:
-            test_line = ' '.join(current_line + [word])
-            bbox = draw.textbbox((0, 0), test_line, font=font)
-            if bbox[2] - bbox[0] <= max_width:
-                current_line.append(word)
-            else:
-                if current_line:
-                    lines.append(' '.join(current_line))
-                current_line = [word]
-        
-        if current_line:
-            lines.append(' '.join(current_line))
-        
-        # Draw lines
-        y_position = self.resolution[1] - 150
-        for line in lines[:3]:  # Max 3 lines
-            bbox = draw.textbbox((0, 0), line, font=font)
-            text_width = bbox[2] - bbox[0]
-            x_position = (self.resolution[0] - text_width) // 2
             
-            # Draw outline
-            for adj in range(-1, 2):
-                for adj2 in range(-1, 2):
-                    draw.text((x_position+adj, y_position+adj2), line, fill=(0, 0, 0), font=font)
-            draw.text((x_position, y_position), line, fill=text_color, font=font)
-            y_position += 35
+            bbox = draw.textbbox((0, 0), label, font=font)
+            label_w = bbox[2] - bbox[0]
+            label_h = bbox[3] - bbox[1]
+            
+            label_x = x - label_w // 2
+            label_y = y - label_h // 2
+            
+            # Outline
+            for dx in [-1, 0, 1]:
+                for dy in [-1, 0, 1]:
+                    if dx != 0 or dy != 0:
+                        draw.text((label_x+dx, label_y+dy), label, fill=(0, 0, 0), font=font)
+            
+            draw.text((label_x, label_y), label, fill=(255, 255, 255), font=font)
+    
+    def draw_arrow(self, draw, elem, fade):
+        x1 = int(elem['x1'])
+        y1 = int(elem['y1'])
+        x2 = int(elem['x2'])
+        y2 = int(elem['y2'])
+        
+        color = self.hex_to_rgb(elem.get('color', '#4caf50'))
+        
+        # Animate drawing
+        if fade < 1.0:
+            x2 = int(x1 + (x2 - x1) * fade)
+            y2 = int(y1 + (y2 - y1) * fade)
+        
+        # Draw line
+        draw.line([x1, y1, x2, y2], fill=color, width=6)
+        
+        # Arrowhead
+        if fade > 0.8:
+            import math
+            angle = math.atan2(y2 - y1, x2 - x1)
+            size = 25
+            
+            p1 = (x2, y2)
+            p2 = (
+                int(x2 - size * math.cos(angle - math.pi/6)),
+                int(y2 - size * math.sin(angle - math.pi/6))
+            )
+            p3 = (
+                int(x2 - size * math.cos(angle + math.pi/6)),
+                int(y2 - size * math.sin(angle + math.pi/6))
+            )
+            
+            draw.polygon([p1, p2, p3], fill=color)
+        
+        # Label
+        label = str(elem.get('label', ''))
+        if label and fade > 0.5:
+            try:
+                font = ImageFont.truetype("arial.ttf", 32)
+            except:
+                font = ImageFont.load_default()
+            
+            mid_x = (x1 + x2) // 2
+            mid_y = (y1 + y2) // 2 - 25
+            
+            bbox = draw.textbbox((0, 0), label, font=font)
+            label_w = bbox[2] - bbox[0]
+            
+            # Background
+            pad = 8
+            draw.rectangle([
+                mid_x - label_w//2 - pad,
+                mid_y - pad,
+                mid_x + label_w//2 + pad,
+                mid_y + 35 + pad
+            ], fill=(18, 20, 32))
+            
+            draw.text((mid_x - label_w//2, mid_y), label, fill=color, font=font)
+    
+    def draw_text_element(self, draw, elem, fade):
+        x = int(elem['x'])
+        y = int(elem['y'])
+        text = str(elem.get('content', ''))
+        color = self.hex_to_rgb(elem.get('color', '#ffd700'))
+        size = int(elem.get('size', 48))
+        
+        try:
+            font = ImageFont.truetype("arial.ttf", size)
+        except:
+            font = ImageFont.load_default()
+        
+        bbox = draw.textbbox((0, 0), text, font=font)
+        text_w = bbox[2] - bbox[0]
+        
+        text_x = x - text_w // 2
+        
+        # Outline
+        for dx in [-2, 0, 2]:
+            for dy in [-2, 0, 2]:
+                if dx != 0 or dy != 0:
+                    draw.text((text_x+dx, y+dy), text, fill=(0, 0, 0), font=font)
+        
+        draw.text((text_x, y), text, fill=color, font=font)
+    
+    def generate_voiceover(self, text, scene_number):
+        if not text or not isinstance(text, str):
+            return None
+        
+        audio_file = f"outputs/temp_audio_{scene_number}.mp3"
+        
+        try:
+            tts = gTTS(text=text, lang='en', slow=False)
+            tts.save(audio_file)
+            print(f"    ✓ Voice generated")
+            return audio_file
+        except Exception as e:
+            print(f"    ⚠️  Voice failed: {e}")
+            return None
     
     def hex_to_rgb(self, hex_color):
-        """Convert hex color to RGB tuple"""
+        if not isinstance(hex_color, str):
+            return (30, 144, 255)
         hex_color = hex_color.lstrip('#')
-        return tuple(int(hex_color[i:i+2], 16) for i in (0, 2, 4))
+        try:
+            return tuple(int(hex_color[i:i+2], 16) for i in (0, 2, 4))
+        except:
+            return (30, 144, 255)
 
-# Example usage
 if __name__ == "__main__":
-    generator = SimpleVideoGenerator()
-    
-    blueprint_file = "outputs/blueprint_How_HTTPS_encryption_works.json"
-    
-    if os.path.exists(blueprint_file):
-        generator.generate_video(blueprint_file, "https_explainer_simple")
-    else:
-        print(f"❌ Blueprint file not found: {blueprint_file}")
-        print("Please run:")
-        print("  1. python scripts/script_generator.py")
-        print("  2. python scripts/blueprint_generator.py")
-        print("  3. Then run this file again")
+    gen = SimpleVideoGenerator()
+    gen.generate_video("outputs/blueprint_How_DNS_works.json", "dns_final")
